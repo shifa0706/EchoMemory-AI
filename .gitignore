@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+echomemory.db
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.vscode/

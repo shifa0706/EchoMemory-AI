@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Edit Memory · EchoMemory AI{% endblock %}
+{% block content %}
+<div class="page-header"><p class="eyebrow">UPDATE YOUR JOURNAL</p><h1>Edit memory</h1><p>Keep your saved details accurate.</p></div>
+<form class="form-card" method="POST">
+  <label for="title">Memory title</label><input id="title" name="title" value="{{ memory.title }}" required>
+  <label for="memory_date">Date</label><input id="memory_date" type="date" name="memory_date" value="{{ memory.memory_date }}" required>
+  <label for="content">Details</label><textarea id="content" name="content" rows="6" required>{{ memory.content }}</textarea>
+  <button class="btn primary" type="submit">Update memory</button>
+</form>
+{% endblock %}

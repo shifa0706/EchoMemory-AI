@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add Memory · EchoMemory AI{% endblock %}
+{% block content %}
+<div class="page-header"><p class="eyebrow">SAVE A MOMENT</p><h1>What would you like to remember?</h1><p>Even a small detail may be important later.</p></div>
+<form class="form-card" method="POST">
+  <label for="title">Memory title</label>
+  <input id="title" name="title" maxlength="100" placeholder="e.g. Visited my friend Ayesha" required>
+  <label for="memory_date">When did it happen?</label>
+  <input id="memory_date" type="date" name="memory_date" value="{{ today }}" required>
+  <label for="content">Tell us the details</label>
+  <textarea id="content" name="content" rows="6" placeholder="Write anything you want to remember... e.g. I visited Ayesha after college. We met at the library at 4 PM." required></textarea>
+  <div class="form-tip">Tip: Include names, places and useful details so you can find this memory later.</div>
+  <button class="btn primary" type="submit">Save this memory ✦</button>
+</form>
+{% endblock %}

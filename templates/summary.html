@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Weekly Summary · EchoMemory AI{% endblock %}
+{% block content %}
+<div class="page-header"><p class="eyebrow">LOOK BACK ON YOUR WEEK</p><h1>Your weekly rewind.</h1><p>{{ start_date }} – {{ end_date }}</p></div>
+<div class="summary-banner"><span class="summary-spark">✦</span><div><p class="eyebrow">WEEKLY MEMORY SUMMARY</p><h2>{{ report.headline }}</h2><p>You are building a collection of moments worth remembering.</p></div><strong>{{ report.count }}</strong></div>
+{% if report.keywords %}<div class="keyword-row"><span>Frequent themes:</span>{% for word in report.keywords %}<span class="keyword">{{ word }}</span>{% endfor %}</div>{% endif %}
+<div class="section-heading"><div><p class="eyebrow">YOUR HIGHLIGHTS</p><h2>This week's memories</h2></div></div>
+{% if report.highlights %}
+<div class="memory-grid">{% for m in report.highlights %}<article class="memory-card-small"><div class="memory-date">{{ m.date }}</div><h3>{{ m.title }}</h3><p>{{ m.content }}</p></article>{% endfor %}</div>
+{% else %}
+<div class="empty"><h3>Your week is a blank page</h3><p>Save a few memories and your weekly rewind will appear here.</p><a class="btn primary" href="{{ url_for('add') }}">Save a memory</a></div>
+{% endif %}
+{% endblock %}

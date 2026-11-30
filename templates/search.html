@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Search · EchoMemory AI{% endblock %}
+{% block content %}
+<div class="page-header"><p class="eyebrow">MEMORY RETRIEVAL</p><h1>Ask your memories.</h1><p>Search with the details you remember. Try a person's name, place or activity.</p></div>
+<form class="search-form" method="GET" action="{{ url_for('search') }}"><input name="q" value="{{ query }}" placeholder="e.g. Where did I keep my college ID card?" autofocus><button class="btn primary" type="submit">Search ✦</button></form>
+<div class="suggestions"><span>Try:</span><a href="{{ url_for('search', q='When did I visit my friend?') }}">When did I visit my friend?</a><a href="{{ url_for('search', q='Show memories from this week') }}">This week</a><a href="{{ url_for('search', q='What did I do yesterday?') }}">Yesterday</a></div>
+{% if query %}
+<div class="section-heading"><div><p class="eyebrow">SEARCH RESULTS</p><h2>Results for “{{ query }}”</h2></div></div>
+{% if results %}
+<div class="memory-grid">
+{% for m in results %}
+<article class="memory-card-small"><div class="result-top"><span class="memory-date">{{ m.memory_date }}</span><span class="score">{{ m.score }}% match</span></div><h3>{{ m.title }}</h3><p>{{ m.content }}</p></article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><h3>No matching memories found</h3><p>Try different keywords, or save the memory first.</p></div>
+{% endif %}
+{% endif %}
+{% endblock %}

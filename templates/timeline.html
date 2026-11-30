@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Timeline · EchoMemory AI{% endblock %}
+{% block content %}
+<div class="page-header row-header"><div><p class="eyebrow">YOUR PERSONAL HISTORY</p><h1>Memory timeline</h1><p>All your saved moments, arranged by date.</p></div><a class="btn primary" href="{{ url_for('add') }}">＋ Add memory</a></div>
+{% if memories %}
+<div class="timeline">
+{% for m in memories %}
+  <article class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">{{ m.memory_date }}</div><div class="timeline-content"><h3>{{ m.title }}</h3><p>{{ m.content }}</p><div class="item-actions"><a href="{{ url_for('edit', memory_id=m.id) }}">Edit</a><form method="POST" action="{{ url_for('delete', memory_id=m.id) }}" onsubmit="return confirm('Delete this memory?')"><button type="submit" class="link-button danger-text">Delete</button></form></div></div></article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><h3>No memories yet</h3><p>Your saved memories will appear here.</p><a class="btn primary" href="{{ url_for('add') }}">Add a memory</a></div>
+{% endif %}
+{% endblock %}
